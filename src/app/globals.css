@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* - Paleta Thor (Marvel): capa carmesim, aço Uru, azul-tempestade e dourado de Asgard - */
+
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #4b5568;
+  --line: #cfd6e3;
+  --accent: #b91c1c;
+  --accent-ink: #f8fafc;
+  --accent-text: #991b1b;
+  --lightning: #0284c7;
+  --gold: #b45309;
+  --ok: #0f766e;
+  --warn: #b45309;
+  --danger: #9f1239;
+  --brand-bg: #0b111e;
+  --brand-fg: #f1f5f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #090d16;
+    --surface: #121a2a;
+    --ink: #e8eef7;
+    --muted: #94a3b8;
+    --line: #25324a;
+    --accent: #c81e1e;
+    --accent-ink: #f8fafc;
+    --accent-text: #f87171;
+    --lightning: #38bdf8;
+    --gold: #f5b731;
+    --ok: #2dd4bf;
+    --warn: #f5b731;
+    --danger: #fb7185;
+    --brand-bg: #060a12;
+    --brand-fg: #f1f5f9;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-lightning: var(--lightning);
+  --color-gold: var(--gold);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-danger: var(--danger);
+  --color-brand: var(--brand-bg);
+  --color-brand-fg: var(--brand-fg);
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+}
+
+/* - Foco visível para teclado - */
+
+:focus-visible:not(input):not(select) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+input:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

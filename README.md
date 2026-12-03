@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# GeneraThor — base inicial
 
-## Getting Started
+Escopo desta entrega: autenticação (Supabase Auth), confirmação de e-mail, login, cadastro, recuperação e troca de senha, home com projetos vinculados, página de pausa/retomada, vínculo de projetos, **verificação de posse do projeto**, validação com Zod e testes.
 
-First, run the development server:
+Ainda NÃO inclui: detecção automática de features, motor de simulação, agendador, caixas de e-mail de teste, avaliação de UX completa.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Configuração
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. `npm install`
+2. Copie `.env.example` para `.env.local` e preencha.
+3. Rode `supabase/migrations/001_init.sql` no SQL Editor do Supabase.
+4. Rode `supabase/migrations/002_verification.sql` no SQL Editor do Supabase.
+5. (Opcional, exige SMTP próprio como o Brevo) Supabase > Authentication > Email Templates. Sem SMTP, o template padrão funciona, pois a rota aceita `code` e `token_hash`.
+6. Supabase > Authentication > URL Configuration: defina Site URL e Redirect URLs.
+7. `npm run dev`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variáveis de ambiente
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_SUPABASE_URL`: URL do projeto Supabase.
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`: chave pública anon/publishable.
+- `NEXT_PUBLIC_SITE_URL`: URL base da aplicação (ex.: `http://localhost:3000`).
+- `SUPABASE_SERVICE_ROLE_KEY`: **somente servidor**. Usada para gravar o resultado da verificação de posse após checagem segura. Nunca exponha com `NEXT_PUBLIC`, nunca coloque no cliente e nunca commite.
+- `OWNER_EMAILS`: lista separada por vírgula de e-mails cujos projetos são isentos da verificação de posse.
 
-## Learn More
+## Verificação de posse
 
-To learn more about Next.js, take a look at the following resources:
+- Ao vincular um projeto, o GeneraThor gera um `verification_token`.
+- O dono publica esse token em `https://seu-dominio/.well-known/user-generator.txt`.
+- O arquivo deve conter apenas o token.
+- Na página de projetos, clique em **Verificar agora**.
+- O servidor busca o arquivo apenas por HTTPS pública, bloqueia hosts/IPs privados, não segue redirect, limita tamanho/tempo e compara o token em tempo constante.
+- Há rate limit de 1 tentativa por minuto por projeto.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Segurança nesta base
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Sessão por cookies no servidor (`@supabase/ssr`), `getUser()` no middleware/servidor.
+- Cadastro e login com dummy hash + duração mínima, resposta idêntica exista o e-mail ou não.
+- Recuperação de senha com resposta genérica.
+- Open redirect bloqueado em `/authentication/confirm`.
+- Mensagens por código fixo (nada da URL é refletido na tela).
+- RLS por dono em `projects` e `generator_settings`; limite de projetos aplicado no banco (trigger).
+- Campos de verificação protegidos por trigger/revogação de update para cliente autenticado; gravação só via service role no servidor.
+- Validação de URL pública HTTPS no cadastro de projeto.
 
-## Deploy on Vercel
+## Comandos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `npm run dev`
+- `npm test`
+- `npm run typecheck`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Pontos para revisão
+
+- O limite de 6 projetos está fixo no trigger SQL; a constante em `src/shared/utils/constants/limits.ts` controla a exibição.
+- Rate limit do próprio painel (login/cadastro) ainda não existe.
+- A verificação periódica automática entra com o agendador/motor.
+- O limite de envio de e-mails do Supabase padrão é baixo; considere SMTP via Brevo no painel do Supabase.
