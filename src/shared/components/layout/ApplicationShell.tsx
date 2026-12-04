@@ -6,9 +6,10 @@ import { NavigationLinks } from "./NavigationLinks";
 
 const ApplicationShell = ({ email, children }: { email: string; children: React.ReactNode }) => (
   <div className="min-h-screen lg:grid lg:grid-cols-[15rem_1fr]">
-    <aside className="flex flex-col gap-4 border-b border-line bg-surface px-4 py-4 lg:sticky lg:top-0 lg:h-screen lg:gap-10 lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
+    <aside className="flex flex-col gap-4 border-b border-line px-4 py-4 lg:sticky lg:top-0 lg:h-screen lg:gap-10 lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
       <div className="flex items-center justify-between">
         <Wordmark />
+
         <form
           action={signOut}
           className="lg:hidden"
@@ -26,6 +27,7 @@ const ApplicationShell = ({ email, children }: { email: string; children: React.
         >
           {email}
         </p>
+
         <form action={signOut}>
           <button className="cursor-pointer text-sm font-medium hover:text-accent-text">Sair da conta</button>
         </form>

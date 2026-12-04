@@ -1,23 +1,21 @@
 import { requireAuthenticatedUser } from "@/lib/server";
-import {
-  ApplicationShell,
-  PageTitle,
-  Chip,
-  ConfirmRemoveButton,
-  CopyButton,
-  Field,
-  LocalDateTime,
-  Notice,
-  SubmitButton,
-  inputClassName,
-} from "@/shared/components";
+import { ApplicationShell, PageTitle, Chip, ConfirmRemoveButton, CopyButton, Field, LocalDateTime, Notice, SubmitButton } from "@/shared/components";
 import { addProject, removeProject, verifyProjectOwnership } from "@/actions";
 import { parseStoredProjectFeatures } from "@/lib/validations";
 import { maximumProjectsPerAccount, authenticationLabels } from "@/shared/utils";
 import { verificationFilePath, verificationMetaTagName } from "@/lib/server/projects/verification";
 import { DetectedFeaturesSection } from "../components/DetectedFeaturesSection";
+import { Select } from "../components/Select";
 
 type SearchParameters = Promise<{ error?: string; message?: string; project?: string }>;
+
+/* - Opções do tipo de autenticação - */
+
+const authenticationTypeOptions = [
+  { value: "supabase", label: "Supabase Auth" },
+  { value: "custom", label: "Login próprio" },
+  { value: "none", label: "Sem login" },
+];
 
 /* - Página de projetos - */
 
@@ -66,18 +64,12 @@ const Projects = async ({ searchParameters }: { searchParameters: SearchParamete
             placeholder="https://meu-projeto.vercel.app"
           />
 
-          <label className="flex flex-col gap-3">
-            <span className="text-sm font-medium">Tipo de autenticação</span>
-            <select
-              name="authenticationType"
-              className={inputClassName}
-              defaultValue="supabase"
-            >
-              <option value="supabase">Supabase Auth</option>
-              <option value="custom">Login próprio</option>
-              <option value="none">Sem login</option>
-            </select>
-          </label>
+          <Select
+            label="Tipo de autenticação"
+            name="authenticationType"
+            defaultValue="supabase"
+            options={authenticationTypeOptions}
+          />
 
           <div className="flex items-end">
             <SubmitButton pendingLabel="Vinculando...">Vincular projeto</SubmitButton>

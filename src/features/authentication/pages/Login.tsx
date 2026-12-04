@@ -33,6 +33,7 @@ const Login = async ({ searchParameters }: { searchParameters: SearchParameters 
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="Digite seu email"
         />
 
         <Field
@@ -40,6 +41,7 @@ const Login = async ({ searchParameters }: { searchParameters: SearchParameters 
           name="password"
           type="password"
           autoComplete="current-password"
+          placeholder="Digite sua senha"
         />
 
         <SubmitButton
@@ -50,7 +52,7 @@ const Login = async ({ searchParameters }: { searchParameters: SearchParameters 
         </SubmitButton>
       </form>
 
-      <div className="flex justify-between text-sm">
+      <div className="flex justify-between text-sm mt-5">
         <Link
           className="font-medium text-accent-text hover:underline"
           href="/signup"

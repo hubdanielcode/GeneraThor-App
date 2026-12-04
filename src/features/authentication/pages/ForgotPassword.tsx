@@ -26,13 +26,14 @@ const ForgotPassword = async ({ searchParameters }: { searchParameters: SearchPa
 
       <form
         action={requestPasswordReset}
-        className="space-y-5"
+        className="space-y-2"
       >
         <Field
           label="E-mail"
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="Digite seu email"
         />
 
         <SubmitButton
@@ -44,7 +45,7 @@ const ForgotPassword = async ({ searchParameters }: { searchParameters: SearchPa
       </form>
 
       <Link
-        className="text-sm font-medium text-accent-text hover:underline"
+        className="text-sm font-medium text-accent-text hover:underline mt-2"
         href="/login"
       >
         Voltar para o login

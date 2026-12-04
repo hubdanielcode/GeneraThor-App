@@ -26,20 +26,26 @@ const SignUp = async ({ searchParameters }: { searchParameters: SearchParameters
           name="email"
           type="email"
           autoComplete="email"
+          placeholder="Digite seu email"
         />
+
         <Field
           label="Senha"
           name="password"
           type="password"
           autoComplete="new-password"
+          placeholder="Digite sua senha"
           hint="Mínimo de 10 caracteres, com maiúscula, minúscula e número."
         />
+
         <Field
           label="Confirmar senha"
           name="confirmPassword"
           type="password"
           autoComplete="new-password"
+          placeholder="Confirme sua senha"
         />
+
         <SubmitButton
           full
           pendingLabel="Criando conta..."
