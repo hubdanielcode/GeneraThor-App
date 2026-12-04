@@ -1,44 +1,25 @@
 @import "tailwindcss";
 
-/* - Paleta Thor (Marvel): capa carmesim, aço Uru, azul-tempestade e dourado de Asgard - */
+/* - Paleta Reino Asgard (Thor): grafite, aço escovado, dourado real e azul tempestade - */
+/* O visual de referência é sempre escuro, então o tema escuro agora é o padrão. */
 
 :root {
-  color-scheme: light dark;
-  --bg: #eef1f6;
-  --surface: #ffffff;
-  --ink: #111827;
-  --muted: #4b5568;
-  --line: #cfd6e3;
-  --accent: #b91c1c;
-  --accent-ink: #f8fafc;
-  --accent-text: #991b1b;
-  --lightning: #0284c7;
-  --gold: #b45309;
-  --ok: #0f766e;
-  --warn: #b45309;
-  --danger: #9f1239;
-  --brand-bg: #0b111e;
-  --brand-fg: #f1f5f9;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #090d16;
-    --surface: #121a2a;
-    --ink: #e8eef7;
-    --muted: #94a3b8;
-    --line: #25324a;
-    --accent: #c81e1e;
-    --accent-ink: #f8fafc;
-    --accent-text: #f87171;
-    --lightning: #38bdf8;
-    --gold: #f5b731;
-    --ok: #2dd4bf;
-    --warn: #f5b731;
-    --danger: #fb7185;
-    --brand-bg: #060a12;
-    --brand-fg: #f1f5f9;
-  }
+  color-scheme: dark;
+  --bg: #18191c;
+  --surface: #27282b;
+  --ink: #efece6;
+  --muted: #9ea1a6;
+  --line: #a6895b;
+  --accent: #3694c9;
+  --accent-ink: #0c1524;
+  --accent-text: #3aa0d8;
+  --gold: #d4a349;
+  --gold-bright: #e8b94f;
+  --ok: #34d399;
+  --warn: #d4a349;
+  --danger: #dc2626;
+  --brand-bg: #0c1524;
+  --brand-fg: #efece6;
 }
 
 @theme inline {
@@ -50,8 +31,8 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-accent-text: var(--accent-text);
-  --color-lightning: var(--lightning);
   --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-danger: var(--danger);
@@ -63,6 +44,215 @@
 
 body {
   @apply bg-bg font-sans text-ink antialiased;
+  /* Degradê atmosférico no fundo principal */
+  background-color: #18191c;
+  background-image: radial-gradient(circle at 68% 35%, #2a2b30 0%, #1c1d21 48%, #131417 100%);
+  background-attachment: fixed;
+}
+
+/* Títulos de página em branco-quente, fonte display */
+h1,
+h2 {
+  font-family: var(--font-display);
+  color: #f3efe7;
+  letter-spacing: -0.01em;
+}
+
+/* - Sidebar: degradê azul-tempestade com filete bronze - */
+
+aside,
+nav[class*="bg-brand"],
+.bg-brand {
+  background: linear-gradient(180deg, #101d30 0%, #0c1524 55%, #080e18 100%) !important;
+  border-right: 1px solid rgba(166, 137, 91, 0.35);
+}
+
+/* Item ativo do menu: chip azul-aço, sem borda */
+aside a[aria-current="page"],
+.nav-active {
+  background: rgba(54, 148, 201, 0.14);
+  color: #f3efe7;
+  border-radius: 0.5rem;
+  box-shadow: inset 0 0 0 1px rgba(54, 148, 201, 0.18);
+}
+
+/* - Cartões: aço escovado, borda dourada-bronze e realce no topo - */
+
+.bg-surface {
+  background: linear-gradient(115deg, #202124 0%, #34353a 50%, #212226 100%) !important;
+  border: 1px solid rgba(166, 137, 91, 0.55) !important;
+  background-clip: padding-box !important;
+  border-radius: 0.875rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 163, 73, 0.35),
+    inset 0 -1px 0 0 rgba(93, 75, 50, 0.3),
+    0 10px 25px -5px rgba(0, 0, 0, 0.55);
+}
+
+/* Título dourado dentro de cartões de estado (ex.: "Gerador pausado") */
+.title-gold {
+  font-family: var(--font-display);
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+
+/* - Botões no estilo "Retomar": degradê da sidebar + contorno dourado - */
+/* Vale para .btn-gold e para qualquer botão/link que use bg-accent ou bg-surface
+   (ex.: Vincular projeto, Retomar gerador, Salvar nova senha, Entrar, Criar conta, Enviar link).
+   Só cor, borda e sombra são forçadas: tamanho e espaçamento continuam vindo das classes do Tailwind. */
+
+.btn-gold,
+button.bg-surface,
+button.bg-accent,
+a.bg-accent,
+input[type="submit"].bg-accent {
+  /* !important para vencer .bg-surface (cinza aço) e bg-accent (azul) */
+  background: linear-gradient(180deg, #101d30 0%, #0c1524 55%, #080e18 100%) !important;
+  border: 1px solid rgba(212, 163, 73, 0.75) !important;
+  color: #f3efe7 !important;
+  font-weight: 500;
+  border-radius: 0.5rem;
+  /* Mesma sombra dos cartões (.bg-surface) */
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 163, 73, 0.35),
+    inset 0 -1px 0 0 rgba(93, 75, 50, 0.3),
+    0 10px 25px -5px rgba(0, 0, 0, 0.55);
+  transition:
+    border-color 0.15s,
+    filter 0.15s;
+}
+
+.btn-gold:hover,
+button.bg-surface:hover,
+button.bg-accent:hover,
+a.bg-accent:hover,
+input[type="submit"].bg-accent:hover {
+  border-color: var(--gold-bright) !important;
+  filter: brightness(1.25);
+}
+
+.btn-gold:disabled,
+button.bg-accent:disabled {
+  opacity: 0.55;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* Só o .btn-gold define o próprio tamanho (os outros já têm o deles) */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.25rem;
+}
+
+/* - Tags em pílula (ex.: "Login próprio", "Posse pendente") - */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: #c9ccd1;
+  background: rgba(12, 21, 36, 0.75);
+  border: 1px solid rgba(158, 161, 166, 0.2);
+}
+
+.tag::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.tag-warn {
+  color: var(--gold-bright);
+  background: rgba(212, 163, 73, 0.14);
+  border-color: rgba(212, 163, 73, 0.4);
+}
+
+.tag-warn::before {
+  background: var(--gold);
+}
+
+.tag-ok::before {
+  background: var(--ok);
+}
+
+/* Barras tracejadas de atividade (gráfico das 24 horas) */
+.bar-gold {
+  background: linear-gradient(180deg, #e8b94f 0%, #a6823a 100%);
+  border-radius: 2px;
+}
+
+/* Links de ação secundária ("Gerenciar") em azul */
+a.link-accent,
+.link-accent {
+  color: var(--accent-text);
+}
+
+a.link-accent:hover,
+.link-accent:hover {
+  text-decoration: underline;
+}
+
+/* - Campos de formulário: mesmo fundo vazio, preenchido ou com autofill - */
+
+:root {
+  --field-bg: #1d1e21;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="range"]),
+textarea,
+select {
+  background: var(--field-bg) !important;
+  color: var(--ink);
+}
+
+/* Select: seta própria, com respiro da borda direita (a nativa do navegador encosta na borda) */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--field-bg) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239ea1a6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7.5l5 5 5-5'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.875rem center !important;
+  background-size: 1rem !important;
+  padding-right: 2.75rem;
+}
+
+select option {
+  background: var(--field-bg);
+  color: var(--ink);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7d8087;
+  opacity: 1;
+}
+
+/* Preenchimento automático do navegador: mantém o fundo escuro em vez do azul padrão */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: #efece6;
+  caret-color: #efece6;
+  -webkit-box-shadow: 0 0 0 1000px var(--field-bg) inset !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Foco do campo: borda dourada brilhante (já que o outline é removido abaixo) */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--gold-bright) !important;
 }
 
 /* - Foco visível para teclado - */
@@ -81,4 +271,76 @@ select:focus-visible {
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* - Select customizado (ul/li): gatilho, menu e opções - */
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  background: var(--field-bg) !important;
+  color: var(--ink);
+  border: 1px solid rgba(166, 137, 91, 0.75) !important;
+}
+
+.select-trigger:focus-visible,
+.select-trigger[aria-expanded="true"] {
+  outline: none;
+  border-color: var(--gold-bright) !important;
+}
+
+.select-chevron {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.select-trigger[aria-expanded="true"] .select-chevron {
+  transform: rotate(180deg);
+}
+
+.select-menu {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background: linear-gradient(180deg, #101d30 0%, #0c1524 55%, #080e18 100%);
+  border: 1px solid rgba(212, 163, 73, 0.6);
+  border-radius: 0.625rem;
+  box-shadow:
+    inset 0 1px 0 0 rgba(212, 163, 73, 0.3),
+    0 14px 30px -8px rgba(0, 0, 0, 0.7);
+}
+
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.select-option[data-active="true"] {
+  background: rgba(212, 163, 73, 0.14);
+  color: var(--gold-bright);
+}
+
+.select-option[aria-selected="true"]::after {
+  content: "✓";
+  color: var(--gold);
+  font-size: 0.8125rem;
 }

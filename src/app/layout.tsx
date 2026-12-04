@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: { children: React.ReactNode }) => (
   <html lang="pt-BR">
-    <body className="min-h-screen">{children}</body>
+    <body className="min-h-screen select-none">{children}</body>
   </html>
 );
 

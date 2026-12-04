@@ -22,6 +22,7 @@ const NavigationLinks = () => {
     >
       {navigationLinks.map(({ href, label }) => {
         // A rota raiz só fica ativa no caminho exato para não marcar todas as páginas como ativas.
+
         const isCurrentPage = href === "/" ? currentPathname === "/" : currentPathname.startsWith(href);
 
         return (
